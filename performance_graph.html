@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Algorithm Performance Comparison</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f7f9fc;
+        }
+        .container {
+            text-align: center;
+        }
+        .chart-container {
+            width: 800px;
+            height: 500px;
+            background-color: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .instruction {
+            margin-top: 20px;
+            color: #666;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="chart-container">
+            <canvas id="performanceChart"></canvas>
+        </div>
+        <p class="instruction">For the best PPT screenshot: Maximize this window, then press <strong>Windows Key + Shift + S</strong> to capture the chart area.</p>
+    </div>
+
+    <script>
+        const ctx = document.getElementById('performanceChart').getContext('2d');
+        const performanceChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: [5, 10, 20, 50, 100],
+                datasets: [
+                    {
+                        label: 'Greedy Algorithm',
+                        data: [1, 2, 4, 7, 12],
+                        borderColor: '#2563eb', // Academic Blue
+                        backgroundColor: 'rgba(37, 99, 235, 0.1)',
+                        borderWidth: 3,
+                        pointBackgroundColor: '#1d4ed8',
+                        pointBorderColor: '#ffffff',
+                        pointBorderWidth: 2,
+                        pointRadius: 6,
+                        pointHoverRadius: 8,
+                        tension: 0.4
+                    },
+                    {
+                        label: 'Dynamic Programming',
+                        data: [2, 5, 12, 30, 70],
+                        borderColor: '#dc2626', // Academic Red
+                        backgroundColor: 'rgba(220, 38, 38, 0.1)',
+                        borderWidth: 3,
+                        pointBackgroundColor: '#b91c1c',
+                        pointBorderColor: '#ffffff',
+                        pointBorderWidth: 2,
+                        pointRadius: 6,
+                        pointHoverRadius: 8,
+                        tension: 0.4
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    title: {
+                        display: true,
+                        text: 'Algorithm Performance Comparison',
+                        font: {
+                            size: 24,
+                            family: "'Segoe UI', sans-serif",
+                            weight: 'bold'
+                        },
+                        padding: {
+                            top: 10,
+                            bottom: 30
+                        },
+                        color: '#1f2937'
+                    },
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            font: {
+                                size: 14,
+                                family: "'Segoe UI', sans-serif"
+                            },
+                            usePointStyle: true,
+                            padding: 20,
+                            color: '#374151'
+                        }
+                    },
+                    tooltip: {
+                        titleFont: { size: 14 },
+                        bodyFont: { size: 14 },
+                        padding: 12,
+                        callbacks: {
+                            label: function(context) {
+                                return context.dataset.label + ': ' + context.parsed.y + ' ms';
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        title: {
+                            display: true,
+                            text: 'Number of Trains (Input Size)',
+                            font: {
+                                size: 16,
+                                weight: 'bold'
+                            },
+                            padding: 15,
+                            color: '#374151'
+                        },
+                        grid: {
+                            color: '#f3f4f6',
+                            drawBorder: true,
+                            borderColor: '#e5e7eb'
+                        },
+                        ticks: {
+                            font: { size: 14 }
+                        }
+                    },
+                    y: {
+                        title: {
+                            display: true,
+                            text: 'Execution Time (ms)',
+                            font: {
+                                size: 16,
+                                weight: 'bold'
+                            },
+                            padding: 15,
+                            color: '#374151'
+                        },
+                        grid: {
+                            color: '#f3f4f6',
+                            drawBorder: true,
+                            borderColor: '#e5e7eb'
+                        },
+                        ticks: {
+                            font: { size: 14 }
+                        },
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
